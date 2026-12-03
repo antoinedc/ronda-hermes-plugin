@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ronda",
+  "version": "1.0.0",
+  "description": "Edit an existing web app from a GitHub repository in an isolated sandbox with a live preview, then open a pull request when you are ready.",
+  "author": {
+    "name": "ronda",
+    "email": "contact@useronda.com",
+    "url": "https://useronda.com"
+  },
+  "homepage": "https://useronda.com/mcp",
+  "repository": "https://github.com/antoinedc/ronda-hermes-plugin",
+  "license": "MIT",
+  "keywords": [
+    "web development",
+    "code editing",
+    "github",
+    "pull requests",
+    "live preview",
+    "mcp"
+  ]
+}
