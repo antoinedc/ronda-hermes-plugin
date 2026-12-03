@@ -30,7 +30,7 @@ Do the first sign-in from the terminal, not from a messaging gateway such as Tel
 
 Ask Hermes to change something in one of your repositories, for example "Shorten the headline on my homepage" or "Fix the mobile menu so it does not cover the logo". Open the preview link Hermes shares, review the changes, and ask for a pull request when you are happy. The first time you start a project, the sandbox takes a few minutes to boot.
 
-Hermes lists the tools as `mcp__ronda__<tool>`; the skills name them without the prefix. ronda's interactive cards are not shown in Hermes: every tool returns the same information as text.
+Hermes lists the tools as `mcp__ronda__<tool>`; the skills name them without the prefix. ronda's interactive cards are not shown in Hermes: every tool returns the same information as text, and the skills never wait for a card or button. They list projects and options in the chat and you answer by typing a name or number.
 
 ## What ronda can do on your behalf
 
