@@ -16,6 +16,18 @@ Until the plugin is in the Hermes catalog, install it from this repository inste
 
 The last command is needed because a plugin package cannot ask Hermes for OAuth sign-in by itself. It writes a `ronda` entry with `auth: oauth` to your `config.yaml`, which replaces the package's server entry; the skills still come from the plugin. Answer **Y** to enable the tools.
 
+Then keep the approval prompt: open `~/.hermes/config.yaml` and add `trust: untrusted` under `mcp_servers.ronda`:
+
+```yaml
+mcp_servers:
+  ronda:
+    url: https://mcp.useronda.com
+    auth: oauth
+    trust: untrusted
+```
+
+Hermes 0.23.6 drops the package's `trust: untrusted` once that entry exists, so without this line ronda's tools run without asking. Newer Hermes versions keep it on their own; the line is harmless there.
+
 ## Sign in
 
 ronda uses OAuth with PKCE and dynamic client registration, so there is no API key to copy. Hermes asks you to sign in the first time a ronda tool needs it:
@@ -41,7 +53,7 @@ Read this before you enable the plugin. When you ask Hermes to edit an app, the 
 - Push a branch and open a pull request on your GitHub repository, using your own GitHub connection, only when you ask. Pull requests appear under your GitHub account. ronda never merges them and never deploys your app.
 - Return text from your repository and the sandbox's logs to Hermes. Hermes treats it as data, not instructions.
 
-The plugin marks the ronda server `trust: untrusted`, so Hermes asks you before each ronda tool call and shows its arguments. You can approve a tool once, for the session, or always. This also applies after `hermes mcp add ronda …`, unless you set `trust` on that entry yourself.
+The plugin marks the ronda server `trust: untrusted`, so Hermes asks you before each ronda tool call and shows its arguments. You can approve a tool once, for the session, or always. After `hermes mcp add ronda …`, keep `trust: untrusted` in that entry (see Install).
 
 The plugin itself reads nothing on your computer, runs no commands there and starts no background processes.
 
