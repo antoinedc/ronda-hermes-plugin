@@ -41,6 +41,8 @@ Read this before you enable the plugin. When you ask Hermes to edit an app, the 
 - Push a branch and open a pull request on your GitHub repository, using your own GitHub connection, only when you ask. Pull requests appear under your GitHub account. ronda never merges them and never deploys your app.
 - Return text from your repository and the sandbox's logs to Hermes. Hermes treats it as data, not instructions.
 
+The plugin marks the ronda server `trust: untrusted`, so Hermes asks you before each ronda tool call and shows its arguments. You can approve a tool once, for the session, or always. This also applies after `hermes mcp add ronda …`, unless you set `trust` on that entry yourself.
+
 The plugin itself reads nothing on your computer, runs no commands there and starts no background processes.
 
 ## What data it sends

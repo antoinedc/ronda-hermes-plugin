@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ronda",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Edit an existing web app from a GitHub repository in an isolated sandbox with a live preview, then open a pull request when you are ready.",
   "author": {
     "name": "ronda",
@@ -18,5 +18,14 @@
     "pull requests",
     "live preview",
     "mcp"
-  ]
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "ronda": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
 }
