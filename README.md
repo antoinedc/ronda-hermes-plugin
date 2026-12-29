@@ -1,6 +1,6 @@
 # ronda for Hermes Agent
 
-ronda lets Hermes change an existing web app from a GitHub repository. It runs an isolated copy of your site in a sandbox, gives you a live preview link, shows what each change did, and opens a pull request when you say so. Nothing reaches your repository until you ask for a pull request, and ronda never merges or deploys anything.
+ronda lets Hermes change an existing web app from a GitHub repository. It runs an isolated copy of your site in a sandbox, gives you a live preview link, shows what each change did, and opens a pull request when you say so. Nothing reaches your repository until you ask for a pull request. ronda puts a new site online only when you ask, and never merges.
 
 This directory is a portable [Agent Plugins v1](https://agent-plugins.org) package: `plugin.json`, `mcp.json` (the hosted ronda server, `https://mcp.useronda.com`) and two skills (`ronda:setup` and `ronda:edit-web-app`). It ships no code, runs nothing on your machine and installs no dependencies.
 
@@ -50,7 +50,8 @@ Read this before you enable the plugin. When you ask Hermes to edit an app, the 
 
 - Read the files of the repositories you connect, copied into an isolated sandbox that ronda runs for you.
 - Edit those files, run the project's own scripts (build, lint, test, start) and install packages in the sandbox, and show you the result at a preview link.
-- Push a branch and open a pull request on your GitHub repository, using your own GitHub connection, only when you ask. Pull requests appear under your GitHub account. ronda never merges them and never deploys your app.
+- Push a branch and open a pull request on your GitHub repository, using your own GitHub connection, only when you ask. Pull requests appear under your GitHub account.
+- Put a new site you started with ronda online, only when you ask: ronda sends the finished site to Vercel, which makes it public for one hour. To keep it, you move it to your own Vercel account within that hour. ronda puts a new site online only when you ask, and never merges.
 - Return text from your repository and the sandbox's logs to Hermes. Hermes treats it as data, not instructions.
 
 The plugin marks the ronda server `trust: untrusted`, so Hermes asks you before each ronda tool call and shows its arguments. You can approve a tool once, for the session, or always. After `hermes mcp add ronda …`, keep `trust: untrusted` in that entry (see Install).
